@@ -83,6 +83,8 @@ A manual validation study was performed to verify automated file-type tagging.
 No misclassifications were observed in the inspected validation set.
 The catalog should be used as a discovery and navigation aid rather than a substitute for technical verification of individual files.
 
+Before treating the ST10010 near and near-mid time stacks as independent inputs, see the [4D stack duplication check](docs/KNOWN_ISSUES.md).
+
 ---
 
 ## Norwegian Offshore Directorate (NPD) Cross-Reference
