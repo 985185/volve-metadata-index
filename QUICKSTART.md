@@ -9,13 +9,9 @@ The goal is to help you find *where* relevant files are (logs, reports, WITSML, 
 
 ## 1) Download the frozen catalog (v1.0)
 
-1. Go to **Releases → v1.0**
-2. Download: `volve_catalog_v1.zip`
-3. Extract it to obtain:
-
-```
-volve_catalog_v1.csv
-```
+Download [`volve_catalog_v1.csv` from v1.0](https://github.com/985185/volve-metadata-index/releases/tag/v1.0).
+The frozen download is a CSV. Some subset exports are ZIP files. Extract those
+before reading the CSV inside.
 
 ---
 
@@ -120,6 +116,34 @@ coverage = (
 
 coverage.head(30)
 ```
+
+### G) Compare well labels between the frozen catalog and a subset
+
+Run this optional example from the repository root with Python 3.8+ and the
+standard library. It reads two metadata CSVs and never opens the files they
+reference.
+
+```sh
+python3 examples/audit_wells.py volve_catalog_v1.csv per_well/15_9-F-11T2.csv
+```
+
+The example compares each export row to the catalog by **exact dataset path**.
+For instance, a path labeled `15_9-F-11` in v1.0 and `15/9-F-11T2` in the
+export is a `different_label`. A family label may be less specific than a
+branch label. Check the source before assigning a wellbore.
+
+Both CSVs need unique, nonempty paths and a `well` column. Other columns
+can differ (`top_folder` in v1.0, `bucket` in some subsets). Counts include
+directories if present. Catalog-only paths are expected and ignored.
+
+Add `--details` to print one JSON line per review item with the original path
+and labels before the summary. Review items are `path_not_in_catalog`,
+`grouped` (a label contains `&`), `one_blank` and `different_label`, in order
+of precedence. The summary also counts `both_blank`, `same_label` and
+`separator_only` (e.g. `15_9-F-1A` vs `15/9-F-1A`). These comparisons cannot
+verify physical well identity.
+
+Run the synthetic checks with `python3 -m unittest discover -s examples`.
 
 ---
 
