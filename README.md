@@ -17,12 +17,9 @@ The goal is to help researchers quickly locate usable files (logs, reports, WITS
 
 The full metadata catalog is provided as a frozen research artifact in **Releases → v1.0**.
 
-Download:
-**`volve_catalog_v1.zip`**
-
-Inside the archive you will find:
-
-`volve_catalog_v1.csv`
+Download **`volve_catalog_v1.csv`** from [v1.0](https://github.com/985185/volve-metadata-index/releases/tag/v1.0).
+See the [quickstart](QUICKSTART.md) for an optional check comparing well labels
+between this catalog and a CSV subset by exact dataset path.
 
 Open this file in Excel, Python, R, or MATLAB.
 
